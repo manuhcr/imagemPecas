@@ -8,12 +8,14 @@ import { useState } from 'react';
 export default function GaleriaPage() {
 
   const useService = useImageService();
-  const [images, setImages] = useState<Image[]>([])
+  const [images, setImages] = useState<Image[]>([]);
+  const [query, setQuery] = useState<string>("");
+  const [extension, setExtension] = useState<string>("");
 
   async function searchImages() {
     const result = await useService.buscar();
     setImages(result);
-    console.table(result)
+    console.log("Valor resultado: ", query)
   }
 
   function renderImageCard(image: Image) {
@@ -45,6 +47,7 @@ export default function GaleriaPage() {
 
           <input
             type="text"
+            onChange={event => setQuery{event.target.value}}
             placeholder="Pesquisar nome da imagem ou palavra-chave..."
             className="min-w-[200px] flex-1 rounded-xl
                  border border-white/10 bg-[#0B0B16]
