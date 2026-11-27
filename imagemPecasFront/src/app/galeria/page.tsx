@@ -13,9 +13,9 @@ export default function GaleriaPage() {
   const [extension, setExtension] = useState<string>("");
 
   async function searchImages() {
-    const result = await useService.buscar();
+    console.log("Valor digitado: ", query);
+    const result = await useService.buscar(query, extension);
     setImages(result);
-    console.log("Valor resultado: ", query)
   }
 
   function renderImageCard(image: Image) {
@@ -47,7 +47,7 @@ export default function GaleriaPage() {
 
           <input
             type="text"
-            onChange={event => setQuery{event.target.value}}
+            onChange={event => setQuery(event.target.value)}
             placeholder="Pesquisar nome da imagem ou palavra-chave..."
             className="min-w-[200px] flex-1 rounded-xl
                  border border-white/10 bg-[#0B0B16]
@@ -56,12 +56,15 @@ export default function GaleriaPage() {
                  focus:border-violet-500"
           />
 
-          <select
+          <select onChange={event => setExtension(event.target.value)}
             className="rounded-xl border border-white/10
                  bg-[#0B0B16] px-6 py-3 text-gray-300
                  outline-none focus:border-violet-500"
           >
             <option value="">Todos os formatos</option>
+            <option value="PNG">PNG</option>
+            <option value="JPEG">JPEG</option>
+            <option value="GIF">GIF</option>
           </select>
 
           <button
